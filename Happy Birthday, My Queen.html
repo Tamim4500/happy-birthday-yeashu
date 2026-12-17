@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Queen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b0409;
+      --bg-card: rgba(30, 10, 22, 0.78);
+      --rose: #ff477e;
+      --rose-deep: #c9184a;
+      --rose-glow: rgba(255, 71, 126, 0.48);
+      --gold: #ffd166;
+      --gold-soft: rgba(255, 209, 102, 0.25);
+      --blush: #ffe5ec;
+      --text-main: #fff8fa;
+      --text-muted: #ebb8c7;
+      --border-soft: rgba(255, 148, 180, 0.28);
+      --shadow-dream: 0 24px 64px rgba(0, 0, 0, 0.68);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 18% 12%, #340d23 0%, #140610 46%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .font-royal {
+      font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+    }
+
+    .font-poetry {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Ambient Glow & Floating Hearts */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(36px);
+      opacity: 0.28;
+      animation: orbFloat 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(32px, -28px) scale(1.14); }
+      100% { transform: translate(-24px, 22px) scale(0.94); }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -45px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: riseHeart linear forwards;
+      filter: drop-shadow(0 0 10px rgba(255, 71, 126, 0.55));
+    }
+
+    @keyframes riseHeart {
+      0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.65); opacity: 0; }
+      15% { opacity: 0.9; }
+      50% { transform: translateY(-50vh) translateX(20px) rotate(14deg) scale(1.05); }
+      88% { opacity: 0.72; }
+      100% { transform: translateY(-112vh) translateX(-18px) rotate(-12deg) scale(0.9); opacity: 0; }
+    }
+
+    /* Sticky Top Navigation & Music Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(14, 5, 11, 0.84);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+    }
+
+    .live-beacon {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 14px var(--rose);
+      animation: beaconPulse 1.7s infinite;
+    }
+
+    @keyframes beaconPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .now-playing-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--blush);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 229, 236, 0.18);
+    }
+
+    .sound-wave {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+    }
+
+    .sound-wave span {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gold);
+    }
+
+    .sound-wave.active span:nth-child(1) { animation: waveAnim 0.65s infinite ease-in-out; }
+    .sound-wave.active span:nth-child(2) { animation: waveAnim 0.48s infinite ease-in-out 0.12s; }
+    .sound-wave.active span:nth-child(3) { animation: waveAnim 0.78s infinite ease-in-out 0.24s; }
+
+    @keyframes waveAnim {
+      0%, 100% { height: 3px; }
+      50% { height: 13px; }
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: linear-gradient(135deg, rgba(255, 71, 126, 0.22), rgba(255, 209, 102, 0.14));
+      color: var(--text-main);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px var(--rose-glow);
+      background: linear-gradient(135deg, rgba(255, 71, 126, 0.38), rgba(255, 209, 102, 0.24));
+    }
+
+    .btn.cta {
+      background: linear-gradient(135deg, #ff477e, #c9184a);
+      border-color: rgba(255, 229, 236, 0.45);
+      box-shadow: 0 8px 26px rgba(255, 71, 126, 0.4);
+    }
+
+    /* Container */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 20px 96px;
+    }
+
+    /* Birthday Hero */
+    .hero-banner {
+      text-align: center;
+      padding: 52px 26px 58px;
+      border-radius: 34px;
+      background: linear-gradient(160deg, rgba(255, 71, 126, 0.16) 0%, rgba(28, 9, 20, 0.84) 55%, rgba(255, 209, 102, 0.1) 100%);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-dream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(255, 71, 126, 0.26), transparent 72%);
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .bday-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid var(--gold-soft);
+      margin-bottom: 18px;
+      animation: softBounce 3s ease-in-out infinite;
+    }
+
+    @keyframes softBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .hero-heading {
+      font-size: clamp(2.1rem, 5.5vw, 4.15rem);
+      line-height: 1.14;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffffff 0%, #ffe5ec 46%, #ffd166 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .hero-copy {
+      max-width: 740px;
+      margin: 0 auto 28px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-sub);
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Section Structure */
+    .bday-section {
+      margin-top: 72px;
+    }
+
+    .section-top {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-eyebrow {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+
+    .section-heading {
+      font-size: clamp(1.68rem, 3.6vw, 2.55rem);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      max-width: 660px;
+      margin: 8px auto 0;
+      color: var(--text-sub);
+      font-size: 0.98rem;
+    }
+
+    /* Animated Birthday Cake Stage */
+    .cake-card {
+      border-radius: 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-dream);
+      padding: 36px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cake-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 12px auto 22px;
+      min-height: 225px;
+      cursor: pointer;
+    }
+
+    .candles-row {
+      display: flex;
+      gap: 24px;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+
+    .candle {
+      width: 12px;
+      height: 40px;
+      border-radius: 6px 6px 2px 2px;
+      background: repeating-linear-gradient(45deg, #ffd166, #ffd166 5px, #ff477e 5px, #ff477e 10px);
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 20px;
+      border-radius: 50% 50% 35% 35%;
+      background: radial-gradient(circle at 40% 70%, #ff477e, #ffd166 55%, #ffffff 95%);
+      box-shadow: 0 0 18px #ffd166, 0 0 28px #ff477e;
+      transform-origin: bottom center;
+      animation: flameFlicker 0.35s infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle.blown .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+      animation: none;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: translateX(-50%) rotate(-5deg) scale(1); }
+      100% { transform: translateX(-50%) rotate(5deg) scale(1.12); }
+    }
+
+    .cake-tier-top {
+      width: 170px;
+      height: 54px;
+      border-radius: 18px 18px 8px 8px;
+      background: linear-gradient(135deg, #ff758f, #ff477e);
+      border: 2px solid rgba(255, 229, 236, 0.35);
+      box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.22);
+      position: relative;
+      z-index: 2;
+    }
+
+    .cake-tier-bottom {
+      width: 230px;
+      height: 70px;
+      margin-top: -4px;
+      border-radius: 14px 14px 22px 22px;
+      background: linear-gradient(135deg, #c9184a, #800f2f);
+      border: 2px solid rgba(255, 209, 102, 0.35);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.88rem;
+    }
+
+    .cake-plate {
+      width: 270px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 209, 102, 0.2), rgba(255, 255, 255, 0.65), rgba(255, 209, 102, 0.2));
+      margin-top: 4px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    .wish-banner-msg {
+      margin-top: 14px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+      min-height: 30px;
+    }
+
+    /* Balloon Burst Stage */
+    .balloon-arena {
+      border-radius: 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-dream);
+      padding: 32px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arena-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .balloon-counter {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.96rem;
+    }
+
+    .balloon-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      align-items: end;
+      justify-items: center;
+      min-height: 290px;
+      padding: 16px 8px 8px;
+    }
+
+    .b-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 255px;
+      width: 100%;
+      position: relative;
+    }
+
+    .b-trigger {
+      appearance: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: balloonSway 3.3s ease-in-out infinite;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .b-slot:nth-child(2) .b-trigger { animation-delay: -0.6s; }
+    .b-slot:nth-child(3) .b-trigger { animation-delay: -1.2s; }
+    .b-slot:nth-child(4) .b-trigger { animation-delay: -1.8s; }
+    .b-slot:nth-child(5) .b-trigger { animation-delay: -2.4s; }
+
+    @keyframes balloonSway {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-14px) rotate(2.5deg); }
+    }
+
+    .b-trigger:hover {
+      transform: scale(1.07) translateY(-6px);
+    }
+
+    .b-shell {
+      width: 108px;
+      height: 128px;
+      border-radius: 50% 50% 46% 46% / 55% 55% 42% 42%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset -12px -14px 24px rgba(0, 0, 0, 0.28), inset 10px 12px 20px rgba(255, 255, 255, 0.36), 0 14px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .b-shell::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 10px;
+      background: inherit;
+      clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+    }
+
+    .b-gloss {
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      width: 22px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      transform: rotate(-25deg);
+    }
+
+    .b-tag {
+      position: relative;
+      z-index: 2;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .b-cord {
+      width: 2px;
+      height: 68px;
+      background: linear-gradient(to bottom, rgba(255, 229, 236, 0.78), rgba(255, 229, 236, 0.14));
+    }
+
+    .b-revealed {
+      width: 100%;
+      max-width: 178px;
+      min-height: 168px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 71, 126, 0.22), rgba(255, 209, 102, 0.13));
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: popCardIn 0.45s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    }
+
+    @keyframes popCardIn {
+      0% { transform: scale(0.35); opacity: 0; }
+      75% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .rev-char {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .rev-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .rev-sub {
+      font-size: 0.78rem;
+      color: var(--blush);
+    }
+
+    .pop-spark {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkBurst 0.75s ease-out forwards;
+    }
+
+    @keyframes sparkBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+    }
+
+    /* Rising Alphabet Stage */
+    .alpha-card {
+      border-radius: 30px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-dream);
+      padding: 32px 24px;
+    }
+
+    .alpha-keys {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .key-btn {
+      appearance: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 194, 212, 0.25);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .key-btn:hover, .key-btn.selected {
+      background: linear-gradient(135deg, var(--rose), var(--gold));
+      color: #19060f;
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 8px 18px rgba(255, 71, 126, 0.4);
+    }
+
+    .rise-display {
+      min-height: 220px;
+      border-radius: 22px;
+      background: radial-gradient(circle at center, rgba(255, 71, 126, 0.15), rgba(10, 3, 7, 0.74));
+      border: 1px dashed rgba(255, 209, 102, 0.36);
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .rise-big-letter {
+      font-size: clamp(3.4rem, 8vw, 5.6rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff3b0 0%, #ff477e 65%, #b5179e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: letterAscend 0.65s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+      filter: drop-shadow(0 12px 24px rgba(255, 71, 126, 0.45));
+    }
+
+    @keyframes letterAscend {
+      0% { transform: translateY(72px) scale(0.45) rotate(-8deg); opacity: 0; }
+      65% { transform: translateY(-8px) scale(1.08) rotate(2deg); opacity: 1; }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .rise-word {
+      margin-top: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+      animation: textRise 0.55s ease forwards;
+    }
+
+    .rise-line {
+      margin-top: 6px;
+      max-width: 580px;
+      color: var(--blush);
+      font-size: 1.02rem;
+      animation: textRise 0.7s ease forwards;
+    }
+
+    @keyframes textRise {
+      0% { transform: translateY(16px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Story Cards (Reusing the exact same photo URL across distinct birthday chapters) */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 26px;
+    }
+
+    .story-card {
+      border-radius: 26px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      box-shadow: var(--shadow-dream);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255, 209, 102, 0.55);
+      box-shadow: 0 28px 64px rgba(255, 71, 126, 0.24);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #1a0912;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .story-card:hover .card-media img {
+      transform: scale(1.06);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(14, 5, 10, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 229, 236, 0.25);
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .card-content {
+      padding: 20px 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-heading {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .card-lyric {
+      font-style: italic;
+      color: var(--blush);
+      font-size: 1.02rem;
+      border-left: 3px solid var(--rose);
+      padding-left: 12px;
+    }
+
+    /* Birthday Letter + Priyotoma Player */
+    .letter-song-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 26px;
+    }
+
+    @media (max-width: 860px) {
+      .letter-song-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .glass-box {
+      border-radius: 26px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-dream);
+    }
+
+    .bday-letter p {
+      margin-bottom: 14px;
+      color: var(--blush);
+      font-size: 1.02rem;
+    }
+
+    .sign-off {
+      margin-top: 18px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      background: #090206;
+      margin-bottom: 14px;
+    }
+
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .audio-tip {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Wish Generator */
+    .wish-generator {
+      margin-top: 64px;
+      text-align: center;
+      padding: 38px 24px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(255, 71, 126, 0.22), rgba(255, 209, 102, 0.14));
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      box-shadow: var(--shadow-dream);
+    }
+
+    .wish-result {
+      margin-top: 18px;
+      font-size: clamp(1.12rem, 2.4vw, 1.45rem);
+      font-weight: 800;
+      color: #fff;
+      min-height: 36px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="glow-orb" style="width: 360px; height: 360px; background: #ff477e; top: 8%; left: -6%;"></div>
+    <div class="glow-orb" style="width: 400px; height: 400px; background: #ffd166; top: 44%; right: -8%; animation-delay: -5s;"></div>
+    <div class="glow-orb" style="width: 320px; height: 320px; background: #c9184a; bottom: 6%; left: 20%; animation-delay: -9s;"></div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="brand-status">
+      <span class="live-beacon"></span>
+      <span>HAPPY BIRTHDAY, MY QUEEN</span>
+    </div>
+
+    <div class="controls-group">
+      <div class="now-playing-chip">
+        <div id="waveBars" class="sound-wave" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <span id="trackLabel">Priyotoma — Arfin Rumey &amp; Porshi</span>
+      </div>
+      <button id="audioToggleBtn" class="btn cta" type="button" onclick="unmuteAndPlayTrack()">
+        <span id="audioIcon">🔊</span>
+        <span id="audioText">Unmute &amp; Play Audio</span>
+      </button>
+      <button class="btn" type="button" onclick="celebrateBirthday()">
+        <span>🎉</span>
+        <span>Celebrate Wish</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <!-- Hero -->
+    <section class="hero-banner">
+      <div class="bday-pill">🎂 Happy Birthday To My Queen</div>
+      <h1 class="hero-heading font-royal">Happy Birthday, My Queen</h1>
+      <p class="hero-copy">
+        Happy Birthday to the woman who lights up my whole sky like a full moon. Pop the balloons, watch the alphabets rise with love, blow out the birthday candles, and enjoy <strong>Priyotoma</strong> with sound unlocked on your first tap.
+      </p>
+      <div class="hero-btns">
+        <button class="btn cta" type="button" onclick="startBirthdayShow()">
+          <span>🔊</span>
+          <span>Unmute &amp; Start Birthday Show</span>
+        </button>
+        <a class="btn" href="#cake-section">🎂 Birthday Cake</a>
+        <a class="btn" href="#balloon-section">🎈 Pop Balloons</a>
+        <a class="btn" href="#alphabet-section">🔤 Rising Alphabets</a>
+        <a class="btn" href="#memories-section">💖 Birthday Chapters</a>
+      </div>
+    </section>
+
+    <!-- 1. Animated Birthday Cake & Candle Wish -->
+    <section id="cake-section" class="bday-section">
+      <div class="section-top">
+        <span class="section-eyebrow">Make a Birthday Wish</span>
+        <h2 class="section-heading">Blow Out The Candles For Your Wifey</h2>
+        <p class="section-subtitle">
+          Tap the cake or click the button below to blow out the candles with a magical wish for your special day.
+        </p>
+      </div>
+
+      <div class="cake-card">
+        <div class="cake-visual" onclick="blowCandles()" title="Click to make a birthday wish">
+          <div class="candles-row" id="candlesRow">
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+          </div>
+          <div class="cake-tier-top"></div>
+          <div class="cake-tier-bottom">HAPPY BIRTHDAY WIFEY</div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn cta" type="button" onclick="blowCandles()">
+            <span>🕯️</span>
+            <span>Make A Wish &amp; Blow Candles</span>
+          </button>
+          <button class="btn" type="button" onclick="relightCandles()">
+            <span>🔥</span>
+            <span>Light Candles Again</span>
+          </button>
+        </div>
+
+        <div id="wishBannerMsg" class="wish-banner-msg">
+          May every dream in your heart bloom into reality today and always! ✨
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Balloon Burst Section (H-B-D-A-Y) -->
+    <section id="balloon-section" class="bday-section">
+      <div class="section-top">
+        <span class="section-eyebrow">Balloon Pop Celebration</span>
+        <h2 class="section-heading">Pop Balloons Spelling H-B-D-A-Y</h2>
+        <p class="section-subtitle">
+          Click any balloon to burst it with colorful confetti bursts and reveal a special birthday message for my queen.
+        </p>
+      </div>
+
+      <div class="balloon-arena">
+        <div class="arena-bar">
+          <div class="balloon-counter" id="balloonCounter">Balloons Popped: 0 / 5</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" type="button" onclick="popNextOne()">💥 Pop Next Balloon</button>
+            <button class="btn" type="button" onclick="inflateAll()">🎈 Inflate All</button>
+          </div>
+        </div>
+        <div id="balloonRow" class="balloon-row"></div>
+      </div>
+    </section>
+
+    <!-- 3. Rising Alphabet Section -->
+    <section id="alphabet-section" class="bday-section">
+      <div class="section-top">
+        <span class="section-eyebrow">Rising Alphabet Animation</span>
+        <h2 class="section-heading">Watch Alphabets Rise From A To Z</h2>
+        <p class="section-subtitle">
+          Tap any alphabet key, start Auto Rise, or spell <strong>W I F E Y</strong> to watch letters rise smoothly with sweet birthday meanings.
+        </p>
+      </div>
+
+      <div class="alpha-card">
+        <div id="alphaKeys" class="alpha-keys"></div>
+
+        <div id="riseDisplay" class="rise-display">
+          <div class="rise-big-letter">W</div>
+          <div class="rise-word">W — Wonderful Birthday Wifey</div>
+          <div class="rise-line">
+            Happy Birthday to the most wonderful wifey who turns every ordinary day into a celebration of love.
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px; margin-top:20px; flex-wrap:wrap;">
+          <button class="btn cta" type="button" onclick="toggleAutoRise()">
+            <span>✨</span>
+            <span id="autoRiseLabel">Auto Rise Alphabets</span>
+          </button>
+          <button class="btn" type="button" onclick="riseWifeyLetters()">
+            <span>💌</span>
+            <span>Rise "W I F E Y"</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Birthday Story Chapters (Same photo URL placed across multiple birthday cards) -->
+    <section id="memories-section" class="bday-section">
+      <div class="section-top">
+        <span class="section-eyebrow">Birthday Story Chapters</span>
+        <h2 class="section-heading">Every Moment Shines Because Of You</h2>
+        <p class="section-subtitle">
+          Celebrating your birthday across the chapters of our love — each card highlights a different part of how much you mean to me.
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80" alt="Glowing romantic lights for birthday chapter 1">
+            <span class="card-badge">BIRTHDAY CHAPTER 01 • THE DAY YOU ARRIVED</span>
+          </div>
+          <div class="card-content">
+            <div>
+              <h3 class="card-heading">The Best Blessing In My Life</h3>
+              <p class="card-desc">
+                Today is all about celebrating the day you came into this world and eventually became the brightest light of my life.
+              </p>
+            </div>
+            <blockquote class="card-lyric">
+              "Happy Birthday to my Priyotoma, my moonlit sky."
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80" alt="Warm golden lights for birthday chapter 2">
+            <span class="card-badge">BIRTHDAY CHAPTER 02 • YOUR SWEET SMILE</span>
+          </div>
+          <div class="card-content">
+            <div>
+              <h3 class="card-heading">A Smile Worth All The Stars</h3>
+              <p class="card-desc">
+                Your smile is my favorite birthday gift every single year. Wishing you endless joy, peace, and laughter ahead.
+              </p>
+            </div>
+            <blockquote class="card-lyric">
+              "Every smile of yours makes my heart feel complete."
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80" alt="Romantic evening glow for birthday chapter 3">
+            <span class="card-badge">BIRTHDAY CHAPTER 03 • FOREVER TOGETHER</span>
+          </div>
+          <div class="card-content">
+            <div>
+              <h3 class="card-heading">From This Birthday To Forever</h3>
+              <p class="card-desc">
+                I promise to stand beside you through every season, celebrate every milestone, and love you deeper with every passing year.
+              </p>
+            </div>
+            <blockquote class="card-lyric">
+              "My heart whispers only one truth: you are my Priyotoma."
+            </blockquote>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Birthday Letter & Priyotoma Song -->
+    <section id="letter-section" class="bday-section">
+      <div class="section-top">
+        <span class="section-eyebrow">Birthday Letter &amp; Song</span>
+        <h2 class="section-heading">For My Queen On Her Special Day</h2>
+        <p class="section-subtitle">
+          A birthday letter written from the heart alongside our song <strong>Priyotoma</strong> by Arfin Rumey &amp; Porshi.
+        </p>
+      </div>
+
+      <div class="letter-song-grid">
+        <div class="glass-box bday-letter">
+          <h3 class="card-heading font-royal" style="color: var(--gold); margin-bottom: 14px;">Happy Birthday, My Queen,</h3>
+          <p>
+            Happy Birthday to my beloved wifey, my best friend, and my forever Priyotoma. Having you in my life is the greatest happiness I could ever ask for.
+          </p>
+          <p>
+            I built this animated birthday space just to make you smile today — with popping balloons, rising letters, birthday candles, and the melody of <strong>Priyotoma</strong> ready to play as soon as audio is unlocked.
+          </p>
+          <p>
+            May this new year of your life bring you glowing health, pure happiness, and every dream you hold close to your heart.
+          </p>
+          <div class="sign-off">Forever Loving You — Happy Birthday, My Queen! 🎂💖</div>
+        </div>
+
+        <div class="glass-box">
+          <h3 class="card-heading" style="color: var(--gold); margin-bottom: 4px;">Priyotoma (Music Video)</h3>
+          <p class="card-desc" style="margin-bottom: 12px;">Arfin Rumey &amp; Porshi</p>
+          <div class="video-box">
+            <iframe
+              id="priyotomaFrame"
+              src="https://www.youtube.com/embed/Q9o183pnOs8?autoplay=1&mute=1&playsinline=1&rel=0"
+              title="Priyotoma - Arfin Rumey & Porshi"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="audio-tip">
+            <strong>Audio Unlock:</strong> Browsers block unmuted autoplay until you interact. Tap anywhere on the page or click <strong>Unmute &amp; Play Audio</strong> to unmute and play <em>Priyotoma</em> with sound.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Birthday Wish Surprise -->
+    <section class="wish-generator">
+      <h2 class="section-heading font-royal" style="color: var(--gold);">Tap For Another Birthday Wish</h2>
+      <p class="section-subtitle">
+        Click as many times as you want to shower floating hearts and unlock new birthday wishes for your wifey.
+      </p>
+      <div style="margin-top: 18px;">
+        <button class="btn cta" type="button" onclick="cycleBirthdayWish()">
+          <span>🎁</span>
+          <span>Reveal Birthday Wish</span>
+        </button>
+      </div>
+      <div id="wishResult" class="wish-result">
+        Happy Birthday, My Queen — May Your Day Shine Brighter Than The Stars! 🌟💖
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- Song & First-Tap Audio Unlock Control ---
+    let audioUnlocked = false;
+    const ytEmbedBase = "https://www.youtube.com/embed/Q9o183pnOs8";
+
+    function syncTrackUI(unlocked) {
+      audioUnlocked = unlocked;
+      const wave = document.getElementById("waveBars");
+      const icon = document.getElementById("audioIcon");
+      const text = document.getElementById("audioText");
+      const label = document.getElementById("trackLabel");
+
+      if (unlocked) {
+        wave.classList.add("active");
+        icon.textContent = "🔊";
+        text.textContent = "Audio Active";
+        label.textContent = "Playing Unmuted: Priyotoma — Arfin Rumey & Porshi";
+      } else {
+        wave.classList.remove("active");
+        icon.textContent = "🔊";
+        text.textContent = "Unmute & Play Audio";
+        label.textContent = "Tap to Unmute: Priyotoma — Arfin Rumey & Porshi";
+      }
+    }
+
+    function unmuteAndPlayTrack() {
+      const iframe = document.getElementById("priyotomaFrame");
+      iframe.src = `${ytEmbedBase}?autoplay=1&mute=0&playsinline=1&rel=0&t=${Date.now()}`;
+      syncTrackUI(true);
+    }
+
+    function startBirthdayShow() {
+      unmuteAndPlayTrack();
+      spawnSkyHearts(28);
+      document.getElementById("cake-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      syncTrackUI(false);
+      spawnSkyHearts(16);
+    });
+
+    // Unlock and unmute audio automatically on the user's first tap/click
+    document.addEventListener("pointerdown", function unlockOnFirstTap() {
+      if (!audioUnlocked) {
+        unmuteAndPlayTrack();
+      }
+      document.removeEventListener("pointerdown", unlockOnFirstTap);
+    }, { once: true });
+
+    // --- Birthday Cake Candles ---
+    function blowCandles() {
+      document.querySelectorAll(".candle").forEach((c) => c.classList.add("blown"));
+      document.getElementById("wishBannerMsg").textContent =
+        "Wish Sent To The Stars! Happy Birthday, My Queen! 🎂🎉💖";
+      spawnSkyHearts(24);
+    }
+
+    function relightCandles() {
+      document.querySelectorAll(".candle").forEach((c) => c.classList.remove("blown"));
+      document.getElementById("wishBannerMsg").textContent =
+        "Candles lit again! Make another wish for the year ahead! ✨";
+    }
+
+    // --- Balloons Pop Animation (H-B-D-A-Y) ---
+    const bdayBalloons = [
+      { char: "H", title: "Happy Birthday", sub: "To the love of my life", grad: "linear-gradient(145deg, #ff477e, #c9184a)" },
+      { char: "B", title: "Brightest Star", sub: "Shining in my sky every day", grad: "linear-gradient(145deg, #ffd166, #f77f00)" },
+      { char: "D", title: "Dearest Wifey", sub: "My sweetest blessing", grad: "linear-gradient(145deg, #ff758f, #b5179e)" },
+      { char: "A", title: "Always Yours", sub: "Today, tomorrow & forever", grad: "linear-gradient(145deg, #c77dff, #7209b7)" },
+      { char: "Y", title: "Your Joy", sub: "My #1 wish on your birthday", grad: "linear-gradient(145deg, #ff85a1, #d6285a)" }
+    ];
+
+    let poppedIndices = new Set();
+
+    function drawBalloons() {
+      const row = document.getElementById("balloonRow");
+      row.innerHTML = "";
+
+      bdayBalloons.forEach((b, i) => {
+        const slot = document.createElement("div");
+        slot.className = "b-slot";
+        slot.id = `b-slot-${i}`;
+
+        if (poppedIndices.has(i)) {
+          slot.innerHTML = `
+            <div class="b-revealed">
+              <div class="rev-char">${b.char}</div>
+              <div class="rev-title">${b.title}</div>
+              <div class="rev-sub">${b.sub}</div>
+            </div>
+          `;
+        } else {
+          slot.innerHTML = `
+            <button class="b-trigger" type="button" aria-label="Pop balloon ${b.char}" onclick="burstBalloon(${i}, this)">
+              <div class="b-shell" style="background: ${b.grad};">
+                <span class="b-gloss"></span>
+                <span class="b-tag">POP "${b.char}"</span>
+              </div>
+              <div class="b-cord"></div>
+            </button>
+          `;
+        }
+        row.appendChild(slot);
+      });
+
+      document.getElementById("balloonCounter").textContent = `Balloons Popped: ${poppedIndices.size} / ${bdayBalloons.length}`;
+    }
+
+    function launchSparks(container, x, y) {
+      const palette = ["#ff477e", "#ffd166", "#ffe5ec", "#c77dff", "#fff3b0"];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("span");
+        p.className = "pop-spark";
+        const angle = (Math.PI * 2 * i) / 18;
+        const dist = 48 + Math.random() * 54;
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.background = palette[i % palette.length];
+        p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        container.appendChild(p);
+        setTimeout(() => p.remove(), 800);
+      }
+    }
+
+    function burstBalloon(i, el) {
+      if (poppedIndices.has(i)) return;
+      const slot = document.getElementById(`b-slot-${i}`);
+      const rect = slot.getBoundingClientRect();
+      launchSparks(slot, rect.width / 2, 95);
+      spawnSkyHearts(6);
+
+      if (el) {
+        el.style.transform = "scale(1.25)";
+        el.style.opacity = "0";
+      }
+
+      setTimeout(() => {
+        poppedIndices.add(i);
+        drawBalloons();
+      }, 140);
+    }
+
+    function popNextOne() {
+      for (let i = 0; i < bdayBalloons.length; i++) {
+        if (!poppedIndices.has(i)) {
+          const btn = document.querySelector(`#b-slot-${i} .b-trigger`);
+          burstBalloon(i, btn);
+          return;
+        }
+      }
+    }
+
+    function inflateAll() {
+      poppedIndices.clear();
+      drawBalloons();
+    }
+
+    // --- Rising Alphabet Animation (A - Z) ---
+    const alphaMeanings = {
+      A: ["Adorable Birthday Queen", "Wishing your birthday is filled with sweet moments and endless smiles."],
+      B: ["Birthday Queen", "Today crowns another wonderful year of your life, my queen."],
+      C: ["Celebration Of Love", "Every year with you is a reason to celebrate."],
+      D: ["Dream Come True", "Having you as my wifey feels like my sweetest dream come true."],
+      E: ["Endless Happiness", "May happiness follow you wherever you go this year."],
+      F: ["Forever Wifey", "From this birthday to every birthday after, I am yours."],
+      G: ["Golden Wishes", "Sending golden wishes and warm hugs on your special day."],
+      H: ["Happy Birthday", "Happy Birthday to the girl who holds my entire heart."],
+      I: ["Irreplaceable", "No one else could ever take your place in my heart."],
+      J: ["Joyful Heart", "May your heart stay light, peaceful, and full of joy."],
+      K: ["Kisses & Birthday Hugs", "Sending extra birthday love and warm wishes your way."],
+      L: ["Love Of My Life", "Happy Birthday to the love of my life and my Priyotoma."],
+      M: ["Magical Day", "Hope today feels like a fairy tale made just for you."],
+      N: ["New Chapter", "Cheers to a bright, blessed new year ahead of you."],
+      O: ["One & Only Wifey", "Out of the whole world, my heart chose only you."],
+      P: ["Priyotoma", "Happy Birthday, my Priyotoma — my moon and my sky."],
+      Q: ["Queen Of My World", "Long live the queen of my heart on her birthday."],
+      R: ["Radiant Glow", "May your beauty, grace, and smile shine brighter than ever."],
+      S: ["Sweetest Soul", "Your gentle heart makes my life complete."],
+      T: ["Treasure", "You are the greatest treasure I celebrate today."],
+      U: ["Unforgettable", "Every memory we make together is unforgettable."],
+      V: ["Vibrant Year Ahead", "Wishing you a vibrant, colorful, and lucky year ahead."],
+      W: ["Wonderful Birthday Wifey", "Happy Birthday to the most wonderful wifey who brightens my world."],
+      X: ["Extra Special Day", "Today is an extra special day for an extra special person."],
+      Y: ["Years Of Love", "Here is to many more birthdays side by side."],
+      Z: ["Zenith Of Joy", "May you reach the highest peak of happiness this year."]
+    };
+
+    let autoTimer = null;
+
+    function buildAlphaKeys() {
+      const wrap = document.getElementById("alphaKeys");
+      wrap.innerHTML = "";
+      Object.keys(alphaMeanings).forEach((ch) => {
+        const btn = document.createElement("button");
+        btn.className = "key-btn" + (ch === "W" ? " selected" : "");
+        btn.type = "button";
+        btn.textContent = ch;
+        btn.onclick = () => riseLetter(ch, btn);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function riseLetter(ch, btnEl = null) {
+      const data = alphaMeanings[ch] || ["Happy Birthday", "Wishing you the happiest birthday ever."];
+      document.querySelectorAll(".key-btn").forEach((k) => k.classList.remove("selected"));
+      if (btnEl) {
+        btnEl.classList.add("selected");
+      } else {
+        const found = Array.from(document.querySelectorAll(".key-btn")).find((k) => k.textContent === ch);
+        if (found) found.classList.add("selected");
+      }
+
+      const box = document.getElementById("riseDisplay");
+      box.innerHTML = `
+        <div class="rise-big-letter">${ch}</div>
+        <div class="rise-word">${ch} — ${data[0]}</div>
+        <div class="rise-line">${data[1]}</div>
+      `;
+    }
+
+    function toggleAutoRise() {
+      const label = document.getElementById("autoRiseLabel");
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        label.textContent = "Auto Rise Alphabets";
+        return;
+      }
+
+      const letters = Object.keys(alphaMeanings);
+      let idx = 0;
+      label.textContent = "Stop Auto Rise";
+      riseLetter(letters[idx]);
+      idx = (idx + 1) % letters.length;
+
+      autoTimer = setInterval(() => {
+        riseLetter(letters[idx]);
+        idx = (idx + 1) % letters.length;
+      }, 1450);
+    }
+
+    function riseWifeyLetters() {
+      const seq = ["W", "I", "F", "E", "Y"];
+      seq.forEach((ch, idx) => {
+        setTimeout(() => {
+          riseLetter(ch);
+          spawnSkyHearts(4);
+        }, idx * 950);
+      });
+    }
+
+    // --- Floating Hearts & Wishes ---
+    function spawnSkyHearts(amount = 16) {
+      const icons = ["💖", "🎂", "🎈", "✨", "💕", "🌹"];
+      for (let i = 0; i < amount; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "floating-heart";
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = `${Math.random() * 96 + 2}vw`;
+          el.style.fontSize = `${16 + Math.random() * 20}px`;
+          const dur = 4.2 + Math.random() * 3.4;
+          el.style.animationDuration = `${dur}s`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), dur * 1000 + 200);
+        }, i * 85);
+      }
+    }
+
+    const bdayWishes = [
+      "Happy Birthday, My Queen — May Your Day Shine Brighter Than The Stars! 🌟💖",
+      "Wishing you a birthday full of cake, laughter, sweet surprises, and all my love! 🎂💕",
+      "Every birthday with you is a blessing — I love you endlessly, my queen! 💍✨",
+      "May this new year bring peace to your heart and a thousand reasons to smile! 🌸🎉"
+    ];
+    let wishPointer = 0;
+
+    function cycleBirthdayWish() {
+      wishPointer = (wishPointer + 1) % bdayWishes.length;
+      const target = document.getElementById("wishResult");
+      target.style.animation = "none";
+      void target.offsetWidth;
+      target.style.animation = "textRise 0.45s ease forwards";
+      target.textContent = bdayWishes[wishPointer];
+      spawnSkyHearts(12);
+    }
+
+    function celebrateBirthday() {
+      spawnSkyHearts(26);
+      cycleBirthdayWish();
+    }
+
+    drawBalloons();
+    buildAlphaKeys();
+  </script>
+</body>
+</html>
